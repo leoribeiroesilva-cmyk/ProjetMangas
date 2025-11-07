@@ -9,7 +9,7 @@
             <div class="form-group">
                 <label class="col-md-3">Genre :</label>
                 <div class="col-md-6">
-                    <select class="form-select @error('genre') broder-danger @enderror" name="genre">
+                    <select class="form-select" name="genre" required>
                         <option value="" disabled selected>Sélectionnez un genre</option>
                         @foreach($genres as $genre)
                             <option value="{{ $genre->id_genre }}">

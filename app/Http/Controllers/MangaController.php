@@ -20,12 +20,13 @@ class MangaController extends Controller
         try {
             $service = new MangaService();
             $mangas = $service->getListMangas();
+            $titre = "Liste des mangas";
             foreach ($mangas as $manga) {
                 if (!file_exists('assets\\images\\'. $manga->couverture)) {
                     $manga->couverture = "erreur.png";
                 }
             }
-            return view('listMangas', compact('mangas'));
+            return view('listMangas', compact('mangas',  'titre'));
         } catch (Exception $exception) {
             return view('error', compact('exception'));
         }
@@ -101,13 +102,14 @@ class MangaController extends Controller
 
             $genres = GenreService::getListGenres();
             $mangas = $service->getListMangasByGenre($id_genre);
-
+            $genre = GenreService::getGenre($id_genre);
+            $titre = "Liste des mangas par genre : {$genre -> lib_genre} ";
             foreach ($mangas as $manga) {
                 if (!file_exists('assets\\images\\'. $manga->couverture)) {
                     $manga->couverture = "erreur.png";
                 }
             }
-            return view('listMangas', compact('genres', 'mangas',  'id_genre'));
+            return view('listMangas', compact('genres', 'mangas',  'id_genre',  'titre', 'genre'));
         } catch (Exception $exception) {
             return view('error', compact('exception'));
         }

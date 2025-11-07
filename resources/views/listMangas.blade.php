@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('content')
-    <h1>Liste des Mangas</h1>
+    <h1>{{ $titre }}</h1>
     <table class="table table-bordered table-striped">
         <thead>
         <tr>
